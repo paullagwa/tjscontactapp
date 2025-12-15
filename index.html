@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Business Lead Capture & Pricing Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: headerFadeIn 0.6s ease-out;
+        }
+
+        @keyframes headerFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            font-weight: 800;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px 12px 0 0;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(255, 107, 53, 0.1);
+            border: 2px solid transparent;
+        }
+
+        .nav-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+            border-color: #FF6B35;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8E53 100%);
+            color: white;
+            box-shadow: 0 4px 16px rgba(255, 107, 53, 0.4);
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.15);
+            margin-bottom: 20px;
+            display: none;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .card.active {
+            display: block;
+            animation: fadeIn 0.3s;
+            border-color: rgba(255, 107, 53, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            color: #FF6B35;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #FF6B35;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #FF6B35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            background: #fff5f0;
+            border-color: #FF6B35;
+            transform: translateX(3px);
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8E53 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            margin-left: 10px;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 2px solid #28a745;
+            border-left: 5px solid #FF6B35;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 2px solid #dc3545;
+            border-left: 5px solid #FF6B35;
+        }
+
+        .price-matrix {
+            overflow-x: auto;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .price-table th,
+        .price-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #dee2e6;
+        }
+
+        .price-table th {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8E53 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        .price-table td input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #dee2e6;
+        }
+
+        .comparison-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .comparison-table .best-price {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            font-weight: 700;
+            color: #FF6B35;
+            border-left: 4px solid #FF6B35;
+        }
+
+        .comparison-table .savings-positive {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .comparison-table .savings-negative {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+
+        .lead-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .lead-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #e9ecef;
+            box-shadow: 0 2px 8px rgba(255, 107, 53, 0.08);
+            position: relative;
+        }
+
+        .lead-item:hover {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-color: #FF6B35;
+            transform: translateX(5px);
+            box-shadow: 0 4px 16px rgba(255, 107, 53, 0.2);
+        }
+
+        .lead-item-delete {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .lead-item-delete:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        .lead-item h3 {
+            color: #FF6B35;
+            margin-bottom: 10px;
+        }
+
+        .lead-item p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .lead-detail {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .lead-detail h3 {
+            color: #FF6B35;
+            margin-bottom: 15px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 6px;
+            border-left: 3px solid #FF6B35;
+            transition: all 0.2s;
+        }
+
+        .detail-row:hover {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            transform: translateX(3px);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .nav-tab {
+                width: 100%;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍕 TJ'S Pizza Products</h1>
+            <p>Customer Onboarding</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('lead-form')">Lead Capture</button>
+            <button class="nav-tab" onclick="switchTab('price-config')">Supplier Pricing</button>
+            <button class="nav-tab" onclick="switchTab('crm')">CRM / Contacts</button>
+            <button class="nav-tab" onclick="switchTab('settings')">Settings</button>
+        </div>
+
+        <!-- LEAD CAPTURE FORM -->
+        <div id="lead-form" class="card active">
+            <div id="alert-container"></div>
+            
+            <form id="leadForm">
+                <div class="form-section">
+                    <h2>Business Information</h2>
+                    <div class="grid-2col">
+                        <div class="form-group">
+                            <label for="companyName">Company Name *</label>
+                            <input type="text" id="companyName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactName">Contact Name *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Dough Usage</h2>
+                    <div class="form-group">
+                        <label>Do they MAKE or BUY dough? *</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="doughSource" value="make" required>
+                                <span>Make in-house</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="doughSource" value="buy" required>
+                                <span>Buy from supplier</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="buyerFields" class="hidden">
+                        <div class="form-group">
+                            <label>Product Type *</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="productType" value="dough-balls">
+                                    <span>Dough balls</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="productType" value="par-baked">
+                                    <span>Par-baked bases</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="productType" value="pre-rolled">
+                                    <span>Pre-rolled dough</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currentSupplier">Current Supplier *</label>
+                            <select id="currentSupplier">
+                                <option value="">Select supplier...</option>
+                                <option value="PFD">PFD</option>
+                                <option value="Bidfood">Bidfood</option>
+                                <option value="MOCO">MOCO</option>
+                                <option value="Goddens">Goddens</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="grid-2col">
+                            <div class="form-group">
+                                <label for="doughBallSize">Dough Ball Size Required (grams) *</label>
+                                <input type="number" id="doughBallSize" min="0" step="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="quantityPerWeek">Quantity Required Per Week *</label>
+                                <input type="number" id="quantityPerWeek" min="0" step="1">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currentCost">Current Cost Per Unit (COGS) *</label>
+                            <input type="number" id="currentCost" min="0" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="comparisonResults" class="hidden">
+                    <div class="form-section">
+                        <h2>💰 Supplier Price Comparison</h2>
+                        <div id="comparisonTableContainer"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Submit Lead</button>
+            </form>
+        </div>
+
+        <!-- PRICE CONFIGURATION -->
+        <div id="price-config" class="card">
+            <div id="price-alert-container"></div>
+            
+            <div class="form-section">
+                <h2>⚙️ Supplier Price Configuration</h2>
+                <p style="margin-bottom: 20px; color: #666;">Configure pricing for each supplier. These prices will be used for automatic comparison when leads are submitted.</p>
+                
+                <div class="price-matrix">
+                    <table class="price-table" id="priceMatrixTable">
+                        <thead>
+                            <tr>
+                                <th>Dough Size (g)</th>
+                                <th>PFD ($)</th>
+                                <th>Bidfood ($)</th>
+                                <th>MOCO ($)</th>
+                                <th>Goddens ($)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="priceMatrixBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="savePriceMatrix()">💾 Save Prices</button>
+                    <button class="btn btn-secondary" onclick="loadDefaultPrices()">Reset to Defaults</button>
+                    <button class="btn btn-danger" onclick="clearPriceMatrix()">Clear All Prices</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRM / CONTACTS -->
+        <div id="crm" class="card">
+            <div class="form-section">
+                <h2>📋 Contact Management</h2>
+                
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Search by company, name, phone, or email..." onkeyup="searchLeads()">
+                </div>
+
+                <div id="leadCount" style="margin-bottom: 15px; font-weight: 600; color: #FF6B35;"></div>
+                
+                <div class="lead-list" id="leadList"></div>
+                
+                <div id="leadDetailView" class="hidden"></div>
+            </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div id="settings" class="card">
+            <div class="form-section">
+                <h2>🔧 Settings & Data Management</h2>
+                
+                <div style="background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%); padding: 20px; border-radius: 12px; margin-bottom: 20px; border: 2px solid #FF6B35; border-left: 5px solid #FF6B35;">
+                    <strong style="color: #FF6B35;">⚙️ Webhook Configuration</strong>
+                    <p style="margin-top: 10px; color: #d63301;">To change the n8n webhook URL, edit the <code>WEBHOOK_URL</code> constant in the JavaScript section of this file.</p>
+                    <p style="margin-top: 5px; color: #d63301;">Current webhook: <span id="currentWebhook" style="font-family: monospace; background: white; padding: 2px 6px; border-radius: 4px;"></span></p>
+                </div>
+
+                <h3 style="margin-bottom: 15px;">Export Data</h3>
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="exportLeads()">📥 Export All Leads (JSON)</button>
+                    <button class="btn btn-success" onclick="exportPriceMatrix()">📥 Export Price Matrix (JSON)</button>
+                </div>
+
+                <h3 style="margin: 30px 0 15px;">Clear Data</h3>
+                <div class="button-group">
+                    <button class="btn btn-danger" onclick="confirmClearLeads()">🗑️ Clear All Leads</button>
+                    <button class="btn btn-danger" onclick="confirmClearPrices()">🗑️ Clear Supplier Prices</button>
+                </div>
+
+                <h3 style="margin: 30px 0 15px;">Statistics</h3>
+                <div style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); padding: 20px; border-radius: 12px; border: 2px solid #ffe8dc;">
+                    <div class="detail-row">
+                        <div class="detail-label">Total Leads:</div>
+                        <div id="totalLeads">0</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Suppliers Configured:</div>
+                        <div id="suppliersConfigured">0</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Price Points Stored:</div>
+                        <div id="pricePoints">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====================================
+        // CONFIGURATION
+        // ====================================
+        
+        // n8n Webhook URL - CHANGE THIS TO YOUR WEBHOOK
+        const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbydW-VHzaRmU6fd2javElq2Ul86bPy-vY98vBjMu9JiIO8l9Cb4eoSH0tEOmrNUX-N2/exec';
+        
+        // Default dough sizes (in grams)
+        const DOUGH_SIZES = [160, 180, 200, 220, 250, 280];
+        
+        // Supplier names
+        const SUPPLIERS = ['PFD', 'Bidfood', 'MOCO', 'Goddens'];
+        
+        // Local storage keys
+        const STORAGE_KEYS = {
+            LEADS: 'pizza_leads',
+            PRICES: 'pizza_supplier_prices'
+        };
+
+        // ====================================
+        // INITIALIZATION
+        // ====================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePriceMatrix();
+            loadPriceMatrix();
+            setupFormListeners();
+            updateStatistics();
+            loadLeads();
+            document.getElementById('currentWebhook').textContent = WEBHOOK_URL;
+        });
+
+        // ====================================
+        // TAB NAVIGATION
+        // ====================================
+        
+        function switchTab(tabId) {
+            // Hide all cards
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected card
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active to clicked tab
+            event.target.classList.add('active');
+            
+            // Refresh data if needed
+            if (tabId === 'crm') {
+                loadLeads();
+            } else if (tabId === 'settings') {
+                updateStatistics();
+            }
+        }
+
+        // ====================================
+        // FORM LISTENERS
+        // ====================================
+        
+        function setupFormListeners() {
+            // Show/hide buyer fields based on dough source
+            document.querySelectorAll('input[name="doughSource"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const buyerFields = document.getElementById('buyerFields');
+                    const comparisonResults = document.getElementById('comparisonResults');
+                    
+                    if (this.value === 'buy') {
+                        buyerFields.classList.remove('hidden');
+                        
+                        // Make buyer fields required
+                        document.getElementById('currentSupplier').required = true;
+                        document.getElementById('doughBallSize').required = true;
+                        document.getElementById('quantityPerWeek').required = true;
+                        document.getElementById('currentCost').required = true;
+                    } else {
+                        buyerFields.classList.add('hidden');
+                        comparisonResults.classList.add('hidden');
+                        
+                        // Remove required from buyer fields
+                        document.getElementById('currentSupplier').required = false;
+                        document.getElementById('doughBallSize').required = false;
+                        document.getElementById('quantityPerWeek').required = false;
+                        document.getElementById('currentCost').required = false;
+                    }
+                });
+            });
+
+            // Trigger comparison when buyer fields change
+            ['doughBallSize', 'quantityPerWeek', 'currentCost', 'currentSupplier'].forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field) {
+                    field.addEventListener('input', function() {
+                        if (document.querySelector('input[name="doughSource"]:checked')?.value === 'buy') {
+                            triggerComparison();
+                        }
+                    });
+                }
+            });
+
+            // Form submission
+            document.getElementById('leadForm').addEventListener('submit', handleFormSubmit);
+        }
+
+        // ====================================
+        // PRICE MATRIX MANAGEMENT
+        // ====================================
+        
+        function initializePriceMatrix() {
+            const tbody = document.getElementById('priceMatrixBody');
+            tbody.innerHTML = '';
+            
+            DOUGH_SIZES.forEach(size => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${size}g</strong></td>
+                    ${SUPPLIERS.map(supplier => `
+                        <td>
+                            <input 
+                                type="number" 
+                                step="0.01" 
+                                min="0" 
+                                placeholder="0.00"
+                                data-supplier="${supplier}"
+                                data-size="${size}"
+                                class="price-input"
+                            >
+                        </td>
+                    `).join('')}
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function loadPriceMatrix() {
+            const stored = localStorage.getItem(STORAGE_KEYS.PRICES);
+            if (!stored) {
+                loadDefaultPrices();
+                return;
+            }
+            
+            const prices = JSON.parse(stored);
+            
+            document.querySelectorAll('.price-input').forEach(input => {
+                const supplier = input.dataset.supplier;
+                const size = input.dataset.size;
+                
+                if (prices[supplier] && prices[supplier][size] !== undefined) {
+                    input.value = prices[supplier][size];
+                }
+            });
+        }
+
+        function loadDefaultPrices() {
+            // Sample default prices for demonstration
+            const defaultPrices = {
+                'PFD': { 160: 0.45, 180: 0.50, 200: 0.55, 220: 0.60, 250: 0.68, 280: 0.75 },
+                'Bidfood': { 160: 0.48, 180: 0.52, 200: 0.58, 220: 0.63, 250: 0.70, 280: 0.78 },
+                'MOCO': { 160: 0.42, 180: 0.47, 200: 0.52, 220: 0.58, 250: 0.65, 280: 0.72 },
+                'Goddens': { 160: 0.46, 180: 0.51, 200: 0.56, 220: 0.61, 250: 0.67, 280: 0.74 }
+            };
+            
+            document.querySelectorAll('.price-input').forEach(input => {
+                const supplier = input.dataset.supplier;
+                const size = input.dataset.size;
+                
+                if (defaultPrices[supplier] && defaultPrices[supplier][size] !== undefined) {
+                    input.value = defaultPrices[supplier][size];
+                }
+            });
+            
+            savePriceMatrix();
+            showAlert('Default prices loaded successfully!', 'success', 'price-alert-container');
+        }
+
+        function savePriceMatrix() {
+            const prices = {};
+            
+            SUPPLIERS.forEach(supplier => {
+                prices[supplier] = {};
+            });
+            
+            document.querySelectorAll('.price-input').forEach(input => {
+                const supplier = input.dataset.supplier;
+                const size = input.dataset.size;
+                const value = parseFloat(input.value) || 0;
+                
+                prices[supplier][size] = value;
+            });
+            
+            localStorage.setItem(STORAGE_KEYS.PRICES, JSON.stringify(prices));
+            showAlert('Supplier prices saved successfully!', 'success', 'price-alert-container');
+            updateStatistics();
+        }
+
+        function clearPriceMatrix() {
+            if (confirm('Are you sure you want to clear all supplier prices? This cannot be undone.')) {
+                document.querySelectorAll('.price-input').forEach(input => {
+                    input.value = '';
+                });
+                localStorage.removeItem(STORAGE_KEYS.PRICES);
+                showAlert('All supplier prices cleared.', 'success', 'price-alert-container');
+                updateStatistics();
+            }
+        }
+
+        // ====================================
+        // PRICE COMPARISON LOGIC
+        // ====================================
+        
+        function triggerComparison() {
+            const doughSize = parseInt(document.getElementById('doughBallSize').value);
+            const quantityPerWeek = parseInt(document.getElementById('quantityPerWeek').value);
+            const currentCost = parseFloat(document.getElementById('currentCost').value);
+            const currentSupplier = document.getElementById('currentSupplier').value;
+            
+            if (!doughSize || !quantityPerWeek || !currentCost || !currentSupplier) {
+                document.getElementById('comparisonResults').classList.add('hidden');
+                return;
+            }
+            
+            const comparison = calculateComparison(doughSize, quantityPerWeek, currentCost, currentSupplier);
+            displayComparison(comparison);
+        }
+
+        function calculateComparison(doughSize, quantityPerWeek, currentCost, currentSupplier) {
+            const stored = localStorage.getItem(STORAGE_KEYS.PRICES);
+            if (!stored) {
+                return null;
+            }
+            
+            const prices = JSON.parse(stored);
+            const results = [];
+            
+            // Find closest matching size for each supplier
+            SUPPLIERS.forEach(supplier => {
+                const supplierPrices = prices[supplier];
+                if (!supplierPrices) return;
+                
+                // Find exact match or closest size
+                let pricePerUnit = supplierPrices[doughSize];
+                
+                if (pricePerUnit === undefined || pricePerUnit === 0) {
+                    // Find closest size
+                    const sizes = Object.keys(supplierPrices).map(Number).sort((a, b) => a - b);
+                    const closest = sizes.reduce((prev, curr) => {
+                        return (Math.abs(curr - doughSize) < Math.abs(prev - doughSize) ? curr : prev);
+                    });
+                    pricePerUnit = supplierPrices[closest];
+                }
+                
+                if (pricePerUnit && pricePerUnit > 0) {
+                    const weeklyCost = pricePerUnit * quantityPerWeek;
+                    const annualCost = weeklyCost * 52;
+                    const currentWeeklyCost = currentCost * quantityPerWeek;
+                    const currentAnnualCost = currentWeeklyCost * 52;
+                    const weeklySavings = currentWeeklyCost - weeklyCost;
+                    const annualSavings = currentAnnualCost - annualCost;
+                    
+                    results.push({
+                        supplier,
+                        pricePerUnit,
+                        weeklyCost,
+                        annualCost,
+                        weeklySavings,
+                        annualSavings,
+                        isCurrentSupplier: supplier === currentSupplier
+                    });
+                }
+            });
+            
+            // Sort by weekly cost (cheapest first)
+            results.sort((a, b) => a.weeklyCost - b.weeklyCost);
+            
+            // Mark the cheapest
+            if (results.length > 0) {
+                results[0].isCheapest = true;
+            }
+            
+            return results;
+        }
+
+        function displayComparison(results) {
+            const container = document.getElementById('comparisonTableContainer');
+            const comparisonSection = document.getElementById('comparisonResults');
+            
+            if (!results || results.length === 0) {
+                comparisonSection.classList.add('hidden');
+                return;
+            }
+            
+            comparisonSection.classList.remove('hidden');
+            
+            let html = `
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Supplier</th>
+                            <th>Price/Ball</th>
+                            <th>Weekly Cost</th>
+                            <th>Annual Cost</th>
+                            <th>Weekly Savings</th>
+                            <th>Annual Savings</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            results.forEach(result => {
+                const rowClass = result.isCheapest ? 'best-price' : '';
+                const savingsClass = result.weeklySavings > 0 ? 'savings-positive' : 'savings-negative';
+                const supplierLabel = result.isCurrentSupplier ? `${result.supplier} (Current)` : result.supplier;
+                
+                html += `
+                    <tr class="${rowClass}">
+                        <td><strong>${supplierLabel}</strong></td>
+                        <td>$${result.pricePerUnit.toFixed(2)}</td>
+                        <td>$${result.weeklyCost.toFixed(2)}</td>
+                        <td>$${result.annualCost.toFixed(2)}</td>
+                        <td class="${savingsClass}">
+                            ${result.weeklySavings > 0 ? '+' : ''}$${result.weeklySavings.toFixed(2)}
+                        </td>
+                        <td class="${savingsClass}">
+                            ${result.annualSavings > 0 ? '+' : ''}$${result.annualSavings.toFixed(2)}
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                    </tbody>
+                </table>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        // ====================================
+        // FORM SUBMISSION & WEBHOOK
+        // ====================================
+        
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Gather form data
+            const formData = {
+                id: generateId(),
+                timestamp: getBrisbaneTimestamp(),
+                companyName: document.getElementById('companyName').value,
+                contactName: document.getElementById('contactName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                doughSource: document.querySelector('input[name="doughSource"]:checked').value
+            };
+            
+            // If they buy dough, gather additional details
+            if (formData.doughSource === 'buy') {
+                const productTypes = Array.from(document.querySelectorAll('input[name="productType"]:checked'))
+                    .map(cb => cb.value);
+                
+                formData.productTypes = productTypes.join(', ');
+                formData.currentSupplier = document.getElementById('currentSupplier').value;
+                formData.doughBallSize = parseInt(document.getElementById('doughBallSize').value);
+                formData.quantityPerWeek = parseInt(document.getElementById('quantityPerWeek').value);
+                formData.currentCost = parseFloat(document.getElementById('currentCost').value);
+                
+                // Calculate comparison
+                const comparison = calculateComparison(
+                    formData.doughBallSize,
+                    formData.quantityPerWeek,
+                    formData.currentCost,
+                    formData.currentSupplier
+                );
+                
+                formData.priceComparison = comparison;
+                
+                // Add best supplier info
+                if (comparison && comparison.length > 0) {
+                    const best = comparison[0];
+                    formData.bestSupplier = best.supplier;
+                    formData.bestPricePerUnit = best.pricePerUnit;
+                    formData.potentialWeeklySavings = best.weeklySavings;
+                    formData.potentialAnnualSavings = best.annualSavings;
+                }
+            }
+            
+            // Save to local storage
+            saveLeadToStorage(formData);
+            
+            // Send to webhook
+            await sendToWebhook(formData);
+            
+            // Show success message
+            showAlert('Lead submitted successfully! Data saved and sent to webhook.', 'success', 'alert-container');
+            
+            // Reset form
+            document.getElementById('leadForm').reset();
+            document.getElementById('buyerFields').classList.add('hidden');
+            document.getElementById('comparisonResults').classList.add('hidden');
+            
+            // Update statistics
+            updateStatistics();
+        }
+
+        async function sendToWebhook(data) {
+            try {
+                // Flatten the data for Google Sheets compatibility
+                const flatData = {
+                    id: data.id,
+                    timestamp: data.timestamp,
+                    companyName: data.companyName,
+                    contactName: data.contactName,
+                    phone: data.phone,
+                    email: data.email,
+                    doughSource: data.doughSource,
+                    productTypes: data.productTypes || '',
+                    currentSupplier: data.currentSupplier || '',
+                    doughBallSize: data.doughBallSize || '',
+                    quantityPerWeek: data.quantityPerWeek || '',
+                    currentCost: data.currentCost || '',
+                    bestSupplier: data.bestSupplier || '',
+                    bestPricePerUnit: data.bestPricePerUnit || '',
+                    potentialWeeklySavings: data.potentialWeeklySavings || '',
+                    potentialAnnualSavings: data.potentialAnnualSavings || '',
+                    priceComparisonJSON: JSON.stringify(data.priceComparison || [])
+                };
+                
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(flatData)
+                });
+                
+                // With no-cors mode, we can't read the response, but the request will go through
+                console.log('Data sent to webhook');
+                
+            } catch (error) {
+                console.error('Error sending to webhook:', error);
+                // Don't block form submission if webhook fails
+            }
+        }
+
+        // ====================================
+        // LOCAL STORAGE MANAGEMENT
+        // ====================================
+        
+        function saveLeadToStorage(lead) {
+            const stored = localStorage.getItem(STORAGE_KEYS.LEADS);
+            const leads = stored ? JSON.parse(stored) : [];
+            
+            leads.push(lead);
+            localStorage.setItem(STORAGE_KEYS.LEADS, JSON.stringify(leads));
+        }
+
+        function getLeadsFromStorage() {
+            const stored = localStorage.getItem(STORAGE_KEYS.LEADS);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        // ====================================
+        // CRM / LEAD DISPLAY
+        // ====================================
+        
+        function loadLeads() {
+            const leads = getLeadsFromStorage();
+            const container = document.getElementById('leadList');
+            const countDiv = document.getElementById('leadCount');
+            
+            countDiv.textContent = `Total Leads: ${leads.length}`;
+            
+            if (leads.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">No leads captured yet.</p>';
+                return;
+            }
+            
+            // Sort by timestamp (newest first)
+            leads.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            container.innerHTML = leads.map(lead => `
+                <div class="lead-item" onclick="viewLeadDetail('${lead.id}')">
+                    <button class="lead-item-delete" onclick="event.stopPropagation(); deleteLead('${lead.id}')">🗑️ Delete</button>
+                    <h3>${lead.companyName}</h3>
+                    <p><strong>Contact:</strong> ${lead.contactName}</p>
+                    <p><strong>Phone:</strong> ${lead.phone}</p>
+                    <p><strong>Email:</strong> ${lead.email || 'Not provided'}</p>
+                    <p><strong>Dough Source:</strong> ${lead.doughSource === 'buy' ? 'Buys from supplier' : 'Makes in-house'}</p>
+                    <p><strong>Date:</strong> ${new Date(lead.timestamp).toLocaleString()}</p>
+                </div>
+            `).join('');
+        }
+
+        function searchLeads() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const leads = getLeadsFromStorage();
+            
+            const filtered = leads.filter(lead => {
+                return (
+                    lead.companyName.toLowerCase().includes(query) ||
+                    lead.contactName.toLowerCase().includes(query) ||
+                    lead.phone.toLowerCase().includes(query) ||
+                    lead.email.toLowerCase().includes(query)
+                );
+            });
+            
+            const container = document.getElementById('leadList');
+            const countDiv = document.getElementById('leadCount');
+            
+            countDiv.textContent = `Showing ${filtered.length} of ${leads.length} leads`;
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">No leads match your search.</p>';
+                return;
+            }
+            
+            container.innerHTML = filtered.map(lead => `
+                <div class="lead-item" onclick="viewLeadDetail('${lead.id}')">
+                    <button class="lead-item-delete" onclick="event.stopPropagation(); deleteLead('${lead.id}')">🗑️ Delete</button>
+                    <h3>${lead.companyName}</h3>
+                    <p><strong>Contact:</strong> ${lead.contactName}</p>
+                    <p><strong>Phone:</strong> ${lead.phone}</p>
+                    <p><strong>Email:</strong> ${lead.email || 'Not provided'}</p>
+                    <p><strong>Dough Source:</strong> ${lead.doughSource === 'buy' ? 'Buys from supplier' : 'Makes in-house'}</p>
+                    <p><strong>Date:</strong> ${new Date(lead.timestamp).toLocaleString()}</p>
+                </div>
+            `).join('');
+        }
+
+        function viewLeadDetail(id) {
+            const leads = getLeadsFromStorage();
+            const lead = leads.find(l => l.id === id);
+            
+            if (!lead) return;
+            
+            const container = document.getElementById('leadDetailView');
+            container.classList.remove('hidden');
+            
+            let html = `
+                <div class="lead-detail">
+                    <h3>Lead Details - ${lead.companyName}</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">Lead ID:</div>
+                        <div>${lead.id}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Date Captured:</div>
+                        <div>${new Date(lead.timestamp).toLocaleString()}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Company Name:</div>
+                        <div>${lead.companyName}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Contact Name:</div>
+                        <div>${lead.contactName}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Phone:</div>
+                        <div>${lead.phone}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Email:</div>
+                        <div>${lead.email || 'Not provided'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Dough Source:</div>
+                        <div>${lead.doughSource === 'buy' ? 'Buys from supplier' : 'Makes in-house'}</div>
+                    </div>
+            `;
+            
+            if (lead.doughSource === 'buy') {
+                html += `
+                    <div class="detail-row">
+                        <div class="detail-label">Product Types:</div>
+                        <div>${lead.productTypes}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Current Supplier:</div>
+                        <div>${lead.currentSupplier}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Dough Ball Size:</div>
+                        <div>${lead.doughBallSize}g</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Quantity Per Week:</div>
+                        <div>${lead.quantityPerWeek}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Current Cost Per Unit:</div>
+                        <div>$${lead.currentCost.toFixed(2)}</div>
+                    </div>
+                `;
+                
+                if (lead.priceComparison && lead.priceComparison.length > 0) {
+                    html += `
+                        <h3 style="margin-top: 20px; color: #FF6B35;">Price Comparison Snapshot</h3>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Supplier</th>
+                                    <th>Price/Ball</th>
+                                    <th>Weekly Cost</th>
+                                    <th>Annual Cost</th>
+                                    <th>Weekly Savings</th>
+                                    <th>Annual Savings</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    lead.priceComparison.forEach(comp => {
+                        const rowClass = comp.isCheapest ? 'best-price' : '';
+                        const savingsClass = comp.weeklySavings > 0 ? 'savings-positive' : 'savings-negative';
+                        
+                        html += `
+                            <tr class="${rowClass}">
+                                <td><strong>${comp.supplier}${comp.isCurrentSupplier ? ' (Current)' : ''}</strong></td>
+                                <td>$${comp.pricePerUnit.toFixed(2)}</td>
+                                <td>$${comp.weeklyCost.toFixed(2)}</td>
+                                <td>$${comp.annualCost.toFixed(2)}</td>
+                                <td class="${savingsClass}">
+                                    ${comp.weeklySavings > 0 ? '+' : ''}$${comp.weeklySavings.toFixed(2)}
+                                </td>
+                                <td class="${savingsClass}">
+                                    ${comp.annualSavings > 0 ? '+' : ''}$${comp.annualSavings.toFixed(2)}
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += `
+                            </tbody>
+                        </table>
+                    `;
+                }
+            }
+            
+            html += `
+                    <button class="btn" onclick="closeLeadDetail()" style="margin-top: 20px;">Close</button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeLeadDetail() {
+            document.getElementById('leadDetailView').classList.add('hidden');
+        }
+
+        // ====================================
+        // DELETE INDIVIDUAL LEAD
+        // ====================================
+        
+        function deleteLead(id) {
+            const leads = getLeadsFromStorage();
+            const lead = leads.find(l => l.id === id);
+            
+            if (!lead) {
+                alert('Lead not found.');
+                return;
+            }
+            
+            // Confirm deletion
+            if (confirm(`Are you sure you want to delete this lead?\n\nCompany: ${lead.companyName}\nContact: ${lead.contactName}\n\nThis action cannot be undone.`)) {
+                // Filter out the lead to delete
+                const updatedLeads = leads.filter(l => l.id !== id);
+                
+                // Save updated leads
+                localStorage.setItem(STORAGE_KEYS.LEADS, JSON.stringify(updatedLeads));
+                
+                // Close detail view if open
+                document.getElementById('leadDetailView').classList.add('hidden');
+                
+                // Reload the lead list
+                loadLeads();
+                
+                // Update statistics
+                updateStatistics();
+                
+                // Show success message
+                alert('Lead deleted successfully.');
+            }
+        }
+
+        // ====================================
+        // EXPORT & CLEAR FUNCTIONS
+        // ====================================
+        
+        function exportLeads() {
+            const leads = getLeadsFromStorage();
+            const dataStr = JSON.stringify(leads, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `pizza-leads-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportPriceMatrix() {
+            const stored = localStorage.getItem(STORAGE_KEYS.PRICES);
+            const prices = stored ? JSON.parse(stored) : {};
+            const dataStr = JSON.stringify(prices, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `supplier-prices-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function confirmClearLeads() {
+            if (confirm('Are you sure you want to delete ALL leads? This cannot be undone.')) {
+                localStorage.removeItem(STORAGE_KEYS.LEADS);
+                loadLeads();
+                updateStatistics();
+                alert('All leads have been cleared.');
+            }
+        }
+
+        function confirmClearPrices() {
+            if (confirm('Are you sure you want to clear all supplier prices? This cannot be undone.')) {
+                localStorage.removeItem(STORAGE_KEYS.PRICES);
+                initializePriceMatrix();
+                updateStatistics();
+                alert('All supplier prices have been cleared.');
+            }
+        }
+
+        // ====================================
+        // UTILITY FUNCTIONS
+        // ====================================
+        
+        function generateId() {
+            // Get existing leads to determine next ID number
+            const leads = getLeadsFromStorage();
+            
+            // Simply return the count + 1 for normal sequential numbering
+            return String(leads.length + 1);
+        }
+        
+        function getBrisbaneTimestamp() {
+            // Create a date in Brisbane timezone (Australia/Brisbane)
+            const date = new Date();
+            
+            // Convert to Brisbane time string
+            const brisbaneTime = date.toLocaleString('en-AU', {
+                timeZone: 'Australia/Brisbane',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            
+            // Convert to ISO-like format: YYYY-MM-DD HH:MM:SS Brisbane Time
+            const parts = brisbaneTime.split(/[,\s:\/]+/);
+            // parts: [day, month, year, hour, minute, second]
+            const isoFormat = `${parts[2]}-${parts[1]}-${parts[0]} ${parts[3]}:${parts[4]}:${parts[5]} AEST`;
+            
+            return isoFormat;
+        }
+
+        function showAlert(message, type, containerId) {
+            const container = document.getElementById(containerId);
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-error';
+            
+            const alert = document.createElement('div');
+            alert.className = `alert ${alertClass}`;
+            alert.textContent = message;
+            
+            container.innerHTML = '';
+            container.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        function updateStatistics() {
+            const leads = getLeadsFromStorage();
+            const stored = localStorage.getItem(STORAGE_KEYS.PRICES);
+            const prices = stored ? JSON.parse(stored) : {};
+            
+            document.getElementById('totalLeads').textContent = leads.length;
+            
+            let suppliersConfigured = 0;
+            let pricePoints = 0;
+            
+            Object.values(prices).forEach(supplierPrices => {
+                let hasPrice = false;
+                Object.values(supplierPrices).forEach(price => {
+                    if (price && price > 0) {
+                        pricePoints++;
+                        hasPrice = true;
+                    }
+                });
+                if (hasPrice) suppliersConfigured++;
+            });
+            
+            document.getElementById('suppliersConfigured').textContent = suppliersConfigured;
+            document.getElementById('pricePoints').textContent = pricePoints;
+        }
+    </script>
+</body>
+</html>
